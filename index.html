@@ -174,17 +174,18 @@
     }
 
     @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      70% { transform: scale(1.15); opacity: 0; }
-      100% { transform: scale(1.15); opacity: 0; }
+      0% { transform: scale(0.96); opacity: 0.95; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
     }
     .call-pulse::before {
       content: '';
       position: absolute;
       inset: -4px;
       border-radius: 9999px;
-      border: 2px solid #FFC20E;
-      animation: pulseRing 2.2s infinite;
+      border: 2.5px solid #DC2626;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.45);
+      animation: pulseRing 1.6s infinite;
     }
 
     /* MOBILE ONLY: phone number on one line + tidy, even bottom bar (Ring | Directions | Varukorg) */
@@ -205,9 +206,9 @@
       .mobile-bar .mb-call { flex: 1 1 auto !important; min-width: 0; padding-left: 0.75rem !important; padding-right: 0.75rem !important; gap: 0.4rem !important; font-size: 0.8125rem !important; }
       .mobile-bar .mb-dir  { flex: 0 0 3rem !important; width: 3rem !important; }
       .mobile-bar .mb-cart { flex: 0 0 auto !important; padding-left: 0.9rem !important; padding-right: 0.9rem !important; gap: 0.4rem !important; font-size: 0.8125rem !important; }
-      body { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
-      footer#kontakt { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }
-      #toast { bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+      body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important; }
+      footer#kontakt { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important; }
+      #toast { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important; }
     }
     @media (max-width: 389px) {
       header img[alt="Etna Pizzeria logo"] { width: 3.5rem !important; height: 3.5rem !important; }
@@ -231,7 +232,7 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-terracotta-600 selection:text-white pb-24 md:pb-12">
+<body class="antialiased selection:bg-terracotta-600 selection:text-white pb-6">
 
   <!-- TOP ANNOUNCEMENT BAR: Hours & Lunch -->
   <div class="bg-gradient-to-r from-crust-400 via-cream-100 to-crust-500 text-espresso-950 text-xs sm:text-sm py-2 px-4 border-b border-crust-500/40">
@@ -270,7 +271,7 @@
 
       <!-- Right Actions: Direct Phone Call + Cart Button -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="tel:018203560" class="hdr-phone phone-nowrap relative call-pulse inline-flex items-center gap-2 bg-espresso-900 hover:bg-espresso-800 border border-crust-500/60 text-cream-50 px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition shadow-md">
+        <a href="tel:018203560" class="hdr-phone phone-nowrap relative call-pulse inline-flex items-center gap-2 bg-espresso-900 hover:bg-espresso-800 border-2 border-red-600/80 text-cream-50 px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition shadow-md">
           <i data-lucide="phone-call" class="w-4 h-4 text-crust-400"></i>
           <span class="hidden sm:inline">Ring:</span>
           <span class="text-crust-400 tracking-wide">018-20 35 60</span>
@@ -285,12 +286,12 @@
     </div>
   </header>
 
-  <!-- HERO SECTION (Bright Cream & Yellow Top transitioning into warm tones) -->
+  <!-- HERO SECTION -->
   <section class="relative overflow-hidden hero-glow border-b border-espresso-800/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
       <div class="max-w-3xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-900/90 border border-espresso-800 text-crust-400 text-xs font-semibold uppercase tracking-wider mb-5 shadow-md">
-          <span id="open-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div id="open-status-pill" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-espresso-900/95 border border-emerald-400/50 text-emerald-300 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-5 shadow-lg">
+          <span id="open-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
           <span id="open-text">Öppet idag 11:00–21:00 • Uppsala</span>
         </div>
 
@@ -418,7 +419,7 @@
       <p><strong>Är du allergisk?</strong> Glöm inte att fråga oss vad maten innehåller innan du beställer. Vi erbjuder även glutenfri botten, laktosfri ost och veganska alternativ.</p>
     </div>
 
-    <!-- HERITAGE & QUALITY FEATURE CARD (Moved below menu, directly above the 3 footer cards) -->
+    <!-- HERITAGE & QUALITY FEATURE CARD -->
     <section id="historia" class="mt-12">
       <div class="bg-espresso-850/95 border border-crust-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl shadow-black/30 backdrop-blur-sm">
         <div class="w-full overflow-hidden rounded-2xl border border-espresso-700 bg-espresso-900 shadow-lg mb-5">
@@ -448,8 +449,8 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer id="kontakt" class="mt-10 border-t border-espresso-700/80 bg-espresso-950/80 backdrop-blur-xs pt-10 pb-24 md:pb-12">
+  <!-- FOOTER (Compact ending right after Cyberfort IT credit) -->
+  <footer id="kontakt" class="mt-10 border-t border-espresso-700/80 bg-espresso-950/80 backdrop-blur-xs pt-10 pb-2">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
       <!-- Card 1: Logo & Brand Bio -->
       <div class="bg-espresso-850/90 border border-espresso-700/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-lg shadow-black/20">
@@ -525,7 +526,7 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-espresso-800/80 text-center text-xs text-cream-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 pt-4 pb-2 border-t border-espresso-800/80 text-center text-xs text-cream-300">
       <p>
         Utvecklad av
         <a href="https://cyberfortit.se" target="_blank" rel="noopener noreferrer" class="text-crust-400 hover:text-crust-300 font-bold underline decoration-crust-500/50 underline-offset-2 transition">
@@ -618,7 +619,8 @@
 
     const FEATURES = { burgers: false, delivery: false };
 
-    const ORDER_OPEN_MIN = 11 * 60;
+    const OPEN_MIN = 11 * 60;
+    const CLOSE_MIN = 21 * 60;
     const ORDER_LAST_MIN = 20 * 60 + 45;
     function stockholmMinutes() {
       try {
@@ -631,14 +633,34 @@
         return h * 60 + m;
       } catch (e) { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
     }
+    function isStoreOpenNow() {
+      const t = stockholmMinutes();
+      return t >= OPEN_MIN && t < CLOSE_MIN;
+    }
+    function updateOpenStatusBadge() {
+      const pill = document.getElementById('open-status-pill');
+      const dot = document.getElementById('open-dot');
+      const text = document.getElementById('open-text');
+      if (!pill || !dot || !text) return;
+
+      if (isStoreOpenNow()) {
+        pill.className = 'inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-espresso-900/95 border border-emerald-400/50 text-emerald-300 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-5 shadow-lg';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0';
+        text.textContent = 'Öppet idag 11:00–21:00 • Uppsala';
+      } else {
+        pill.className = 'inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-espresso-950/95 border border-red-500/70 text-red-400 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-5 shadow-lg';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shrink-0';
+        text.textContent = 'Stängt • Öppnar 11:00 (21:00 stängt) • Uppsala';
+      }
+    }
     function orderingOpenNow() {
       const t = stockholmMinutes();
-      return t >= ORDER_OPEN_MIN && t <= ORDER_LAST_MIN;
+      return t >= OPEN_MIN && t <= ORDER_LAST_MIN;
     }
     function orderingClosedMessage() {
-      return stockholmMinutes() < ORDER_OPEN_MIN
+      return stockholmMinutes() < OPEN_MIN
         ? 'Onlinebeställning öppnar kl 11:00. Du kan ringa oss på 018-20 35 60.'
-        : 'Onlinebeställning är stängd (sista beställning kl 20:45). Ring oss på 018-20 35 60.';
+        : 'Onlinebeställning är stängd (stänger kl 21:00, sista beställning kl 20:45). Ring oss på 018-20 35 60.';
     }
 
     const MENU_DATA = {
@@ -841,6 +863,13 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
+      updateOpenStatusBadge();
+      setInterval(() => {
+        updateOpenStatusBadge();
+        if (document.getElementById('cart-drawer') && !document.getElementById('cart-drawer').classList.contains('hidden')) {
+          updateCartUI();
+        }
+      }, 30000);
       loadSavedCustomer();
       loadPayMethod();
       renderMenu();
