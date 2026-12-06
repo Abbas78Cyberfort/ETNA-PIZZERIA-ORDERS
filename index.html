@@ -99,11 +99,11 @@
         extend: {
           colors: {
             espresso: {
-              950: '#140A03',
-              900: '#211106',
-              850: '#2D180A',
-              800: '#3B200E',
-              700: '#573116',
+              950: '#211106',
+              900: '#2E1708',
+              850: '#3A1E0B',
+              800: '#49260E',
+              700: '#633515',
             },
             terracotta: {
               500: '#FF7A1A',
@@ -133,11 +133,12 @@
 
   <style>
     body {
-      background-color: #211106;
+      background-color: #361B09;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(255, 106, 0, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(255, 194, 14, 0.24) 0%, transparent 45%),
-        linear-gradient(180deg, #2B1608 0%, #211106 55%, #170B03 100%);
+        radial-gradient(circle at 20% 12%, rgba(255, 194, 14, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 80% 18%, rgba(255, 106, 0, 0.30) 0%, transparent 50%),
+        linear-gradient(180deg, #47240C 0%, #361B09 50%, #2C1507 100%);
+      background-attachment: fixed;
       color: #FFFDF7;
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
@@ -149,10 +150,10 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #211106;
+      background: #2E1708;
     }
     ::-webkit-scrollbar-thumb {
-      background: #573116;
+      background: #633515;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -168,9 +169,9 @@
       scrollbar-width: none;
     }
 
-    /* Ingo orange + yellow stone oven glow */
+    /* Ingo orange + yellow glow matching top of page */
     .hero-glow {
-      background: radial-gradient(circle at 50% 25%, rgba(255, 194, 14, 0.26) 0%, rgba(255, 106, 0, 0.22) 42%, rgba(33, 17, 6, 0.92) 80%);
+      background: radial-gradient(circle at 50% 25%, rgba(255, 194, 14, 0.25) 0%, rgba(255, 106, 0, 0.22) 45%, transparent 82%);
     }
 
     @keyframes pulseRing {
@@ -285,7 +286,7 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section class="relative overflow-hidden hero-glow border-b border-espresso-800">
+  <section class="relative overflow-hidden hero-glow border-b border-espresso-800/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
       <div class="max-w-3xl mx-auto text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-800/90 border border-espresso-700 text-crust-400 text-xs font-semibold uppercase tracking-wider mb-5">
@@ -300,7 +301,7 @@
         </h1>
 
         <!-- HERITAGE & QUALITY FEATURE CARD: Large photo on top, text box matching photo width, badge centered below -->
-        <div class="bg-espresso-850/95 border border-crust-500/40 rounded-3xl p-4 sm:p-6 mb-8 shadow-2xl shadow-black/40 backdrop-blur-sm">
+        <div class="bg-espresso-850/90 border border-crust-500/40 rounded-3xl p-4 sm:p-6 mb-8 shadow-2xl shadow-black/30 backdrop-blur-sm">
           <div class="w-full overflow-hidden rounded-2xl border border-espresso-700 bg-espresso-900 shadow-lg mb-5">
             <img
               src="/filippo.jpg"
@@ -446,7 +447,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer id="kontakt" class="mt-16 border-t border-espresso-800 bg-espresso-950 pt-12 pb-24 md:pb-12">
+  <footer id="kontakt" class="mt-16 border-t border-espresso-700/80 bg-espresso-900/75 backdrop-blur-xs pt-12 pb-24 md:pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
         <div class="flex items-center gap-3 mb-3">
