@@ -133,12 +133,11 @@
 
   <style>
     body {
-      background-color: #46240D;
+      background-color: #391D0A;
       background-image:
-        radial-gradient(circle at 20% 12%, rgba(255, 194, 14, 0.34) 0%, transparent 48%),
-        radial-gradient(circle at 80% 18%, rgba(255, 106, 0, 0.35) 0%, transparent 52%),
-        linear-gradient(180deg, #592E11 0%, #46240D 52%, #391D0A 100%);
-      background-attachment: fixed;
+        radial-gradient(circle at 22% 8%, rgba(255, 253, 247, 0.92) 0%, transparent 45%),
+        radial-gradient(circle at 78% 12%, rgba(255, 210, 63, 0.85) 0%, transparent 48%),
+        linear-gradient(180deg, #FFFDF7 0%, #FFF3C4 16%, #F9C349 34%, #B55417 56%, #592E11 76%, #391D0A 100%);
       color: #FFFDF7;
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
@@ -169,9 +168,9 @@
       scrollbar-width: none;
     }
 
-    /* Ingo orange + yellow glow matching top of page */
+    /* Bright cream & yellow glow at top of page */
     .hero-glow {
-      background: radial-gradient(circle at 50% 25%, rgba(255, 194, 14, 0.30) 0%, rgba(255, 106, 0, 0.25) 45%, transparent 82%);
+      background: radial-gradient(circle at 50% 22%, rgba(255, 253, 247, 0.85) 0%, rgba(255, 210, 63, 0.55) 48%, transparent 85%);
     }
 
     @keyframes pulseRing {
@@ -235,13 +234,13 @@
 <body class="antialiased selection:bg-terracotta-600 selection:text-white pb-24 md:pb-12">
 
   <!-- TOP ANNOUNCEMENT BAR: Hours & Lunch -->
-  <div class="bg-gradient-to-r from-terracotta-600 via-terracotta-500 to-crust-500 text-espresso-950 text-xs sm:text-sm py-2 px-4 border-b border-crust-400/50">
+  <div class="bg-gradient-to-r from-crust-400 via-cream-100 to-crust-500 text-espresso-950 text-xs sm:text-sm py-2 px-4 border-b border-crust-500/40">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
       <div class="flex items-center gap-2 font-bold">
         <i data-lucide="clock" class="w-4 h-4 text-espresso-950 shrink-0"></i>
         <span><strong>Öppettider:</strong> Alla dagar 11:00 – 21:00</span>
       </div>
-      <div class="flex items-center gap-2 font-bold bg-espresso-950/20 px-3 py-0.5 rounded-full text-espresso-950">
+      <div class="flex items-center gap-2 font-bold bg-espresso-950/15 px-3 py-0.5 rounded-full text-espresso-950">
         <i data-lucide="utensils" class="w-3.5 h-3.5 text-espresso-950 shrink-0"></i>
         <span>Dagens Lunch Vardagar 11:00 – 14:30 • <span class="font-extrabold underline">125:-</span></span>
       </div>
@@ -249,34 +248,35 @@
   </div>
 
   <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 bg-espresso-900/95 backdrop-blur-md border-b border-espresso-700/80">
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-crust-500/40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-3">
       
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-        <img src="/logo.jpg" alt="Etna Pizzeria logo" width="80" height="80" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 shadow-lg shadow-terracotta-600/25 group-hover:scale-105 transition-transform">
+        <img src="/logo.jpg" alt="Etna Pizzeria logo" width="80" height="80" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 shadow-lg shadow-red-600/20 group-hover:scale-105 transition-transform">
         <div>
-          <span class="font-display text-xl sm:text-4xl font-extrabold tracking-wide text-cream-50 block leading-none">ETNA</span>
-          <span class="font-display text-xs sm:text-xl font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.1em] text-crust-500 block leading-none mt-1">Pizzeria</span>
+          <span class="font-display text-xl sm:text-4xl font-extrabold tracking-wide text-red-600 block leading-none">ETNA</span>
+          <span class="font-display text-xs sm:text-xl font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.1em] text-red-600 block leading-none mt-1">Pizzeria</span>
         </div>
       </a>
 
       <!-- Center Info (Desktop) -->
-      <div class="hidden lg:flex items-center gap-6 text-sm text-cream-300">
-        <a href="#meny" class="hover:text-crust-400 transition font-medium">Meny</a>
-        <a href="#lunch-info" class="hover:text-crust-400 transition font-medium">Lunch & Öppettider</a>
-        <a href="#kontakt" class="hover:text-crust-400 transition font-medium">Hitta hit</a>
+      <div class="hidden lg:flex items-center gap-6 text-sm text-espresso-900">
+        <a href="#meny" class="hover:text-red-600 transition font-bold">Meny</a>
+        <a href="#lunch-info" class="hover:text-red-600 transition font-bold">Lunch & Öppettider</a>
+        <a href="#historia" class="hover:text-red-600 transition font-bold">Vår historia</a>
+        <a href="#kontakt" class="hover:text-red-600 transition font-bold">Hitta hit</a>
       </div>
 
       <!-- Right Actions: Direct Phone Call + Cart Button -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="tel:018203560" class="hdr-phone phone-nowrap relative call-pulse inline-flex items-center gap-2 bg-espresso-800 hover:bg-espresso-700 border border-crust-500/50 text-cream-50 px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition shadow-md">
-          <i data-lucide="phone-call" class="w-4 h-4 text-crust-500"></i>
+        <a href="tel:018203560" class="hdr-phone phone-nowrap relative call-pulse inline-flex items-center gap-2 bg-espresso-900 hover:bg-espresso-800 border border-crust-500/60 text-cream-50 px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition shadow-md">
+          <i data-lucide="phone-call" class="w-4 h-4 text-crust-400"></i>
           <span class="hidden sm:inline">Ring:</span>
           <span class="text-crust-400 tracking-wide">018-20 35 60</span>
         </a>
 
-        <button onclick="toggleCart(true)" class="hdr-cart relative inline-flex items-center gap-2 bg-terracotta-600 hover:bg-terracotta-500 text-white px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition shadow-lg shadow-terracotta-600/30 cursor-pointer">
+        <button onclick="toggleCart(true)" class="hdr-cart relative inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition shadow-lg shadow-red-600/30 cursor-pointer">
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Beställning</span>
           <span id="header-cart-count" class="bg-espresso-950 text-crust-400 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
@@ -285,77 +285,50 @@
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative overflow-hidden hero-glow border-b border-espresso-800/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20">
+  <!-- HERO SECTION (Bright Cream & Yellow Top transitioning into warm tones) -->
+  <section class="relative overflow-hidden hero-glow border-b border-espresso-800/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
       <div class="max-w-3xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-800/90 border border-espresso-700 text-crust-400 text-xs font-semibold uppercase tracking-wider mb-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-900/90 border border-espresso-800 text-crust-400 text-xs font-semibold uppercase tracking-wider mb-5 shadow-md">
           <span id="open-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="open-text">Öppet idag 11:00–21:00 • Uppsala</span>
         </div>
 
-        <img src="/logo.jpg" alt="Etna Pizzeria logo" width="176" height="176" class="mx-auto mb-5 w-32 h-32 sm:w-44 sm:h-44 rounded-full object-cover shadow-2xl shadow-terracotta-600/35">
+        <img src="/logo.jpg" alt="Etna Pizzeria logo" width="176" height="176" class="mx-auto mb-5 w-32 h-32 sm:w-44 sm:h-44 rounded-full object-cover shadow-2xl shadow-red-600/25 border-4 border-cream-50">
 
-        <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold text-cream-50 uppercase tracking-wide leading-[1.05] mb-6">
-          ETNA <span class="text-transparent bg-clip-text bg-gradient-to-r from-crust-400 via-crust-500 to-terracotta-500">PIZZERIA</span>
+        <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold text-red-600 uppercase tracking-wide leading-[1.05] mb-6 drop-shadow-[0_2px_10px_rgba(255,255,255,0.75)]">
+          ETNA PIZZERIA
         </h1>
 
-        <!-- HERITAGE & QUALITY FEATURE CARD: Large photo on top, text box matching photo width, badge centered below -->
-        <div class="bg-espresso-850/90 border border-crust-500/40 rounded-3xl p-4 sm:p-6 mb-8 shadow-2xl shadow-black/30 backdrop-blur-sm">
-          <div class="w-full overflow-hidden rounded-2xl border border-espresso-700 bg-espresso-900 shadow-lg mb-5">
-            <img
-              src="/filippo.jpg"
-              alt="Filippo Gagliano – Grundare av Etna Pizzeria i Uppsala 1982"
-              class="w-full max-h-[420px] sm:max-h-[480px] object-cover object-top block"
-            />
-          </div>
-
-          <div class="w-full text-left space-y-2.5 px-1 sm:px-2">
-            <h2 class="font-display text-xl sm:text-3xl font-bold text-cream-50 leading-snug">
-              En av Uppsalas äldsta pizzerior – med färska råvaror och högsta kvalitet
-            </h2>
-            <p class="text-cream-300 text-sm sm:text-base leading-relaxed">
-              Pizzeria Etna öppnade sina dörrar 1982, grundad av Filippo Gagliano – en italienare med rötter på Sicilien. Som en av Uppsalas äldsta pizzerior använder vi alltid färska råvaror och noggrant utvalda ingredienser av högsta kvalitet. Sedan dess har vi stolt serverat några av Uppsalas bästa pizzor, tillagade enligt traditionella italienska recept på Svartbäcksgatan 73.
-            </p>
-          </div>
-
-          <div class="mt-5 pt-4 border-t border-espresso-700/80 flex justify-center">
-            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-crust-500/15 border border-crust-500/35 text-crust-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-              <i data-lucide="award" class="w-3.5 h-3.5"></i>
-              <span>Uppsalas tradition sedan 1982</span>
-            </div>
-          </div>
-        </div>
-
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-10">
-          <a href="#meny" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-crust-500 hover:bg-crust-400 text-espresso-950 font-extrabold px-7 py-4 rounded-2xl text-base shadow-xl shadow-crust-500/25 transition transform hover:-translate-y-0.5">
+          <a href="#meny" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-extrabold px-7 py-4 rounded-2xl text-base shadow-xl shadow-red-600/25 transition transform hover:-translate-y-0.5">
             <i data-lucide="pizza" class="w-5 h-5"></i>
             <span>Se Meny & Beställ Online</span>
           </a>
 
-          <a href="tel:018203560" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-espresso-800 hover:bg-espresso-700 border border-espresso-700 text-cream-50 font-bold px-7 py-4 rounded-2xl text-base transition">
-            <i data-lucide="phone" class="w-5 h-5 text-terracotta-500"></i>
+          <a href="tel:018203560" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-espresso-900 hover:bg-espresso-800 border border-espresso-700 text-cream-50 font-bold px-7 py-4 rounded-2xl text-base shadow-lg transition">
+            <i data-lucide="phone" class="w-5 h-5 text-crust-400"></i>
             <span>Ring 018 - 20 35 60</span>
           </a>
         </div>
 
         <!-- QUICK LINKS: directions + social (compact) -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 -mt-5 mb-10">
-          <a href="https://www.google.com/maps/dir/?api=1&destination=Svartb%C3%A4cksgatan+73%2C+753+33+Uppsala" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-espresso-800 hover:bg-espresso-700 border border-espresso-700 text-cream-50 px-4 py-2 rounded-full text-sm font-bold transition">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Svartb%C3%A4cksgatan+73%2C+753+33+Uppsala" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-espresso-900 hover:bg-espresso-800 border border-espresso-700 text-cream-50 px-4 py-2 rounded-full text-sm font-bold shadow-md transition">
             <i data-lucide="navigation" class="w-4 h-4 text-crust-400"></i>
             <span>Vägbeskrivning</span>
           </a>
-          <span class="hidden sm:block w-px h-6 bg-espresso-700 mx-1" aria-hidden="true"></span>
-          <a href="https://www.instagram.com/etnapizzeria_uppsala?gwpx=bGZjemZibTU3Njh3" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-espresso-800 hover:bg-terracotta-600 border border-espresso-700 flex items-center justify-center text-cream-50 transition">
+          <span class="hidden sm:block w-px h-6 bg-espresso-900/30 mx-1" aria-hidden="true"></span>
+          <a href="https://www.instagram.com/etnapizzeria_uppsala?gwpx=bGZjemZibTU3Njh3" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-espresso-900 hover:bg-red-600 border border-espresso-700 flex items-center justify-center text-cream-50 shadow-md transition">
             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
           </a>
-          <a href="https://www.facebook.com/share/19tqyBYj3B/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-espresso-800 hover:bg-terracotta-600 border border-espresso-700 flex items-center justify-center text-cream-50 transition">
+          <a href="https://www.facebook.com/share/19tqyBYj3B/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-espresso-900 hover:bg-red-600 border border-espresso-700 flex items-center justify-center text-cream-50 shadow-md transition">
             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>
           </a>
         </div>
 
         <div id="lunch-info" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
-          <div class="bg-espresso-850/90 border border-espresso-700/80 rounded-2xl p-4 sm:p-5 flex items-start gap-4">
+          <div class="bg-espresso-900/95 border border-espresso-700/80 rounded-2xl p-4 sm:p-5 flex items-start gap-4 shadow-xl">
             <div class="w-11 h-11 rounded-xl bg-terracotta-600/20 border border-terracotta-500/30 flex items-center justify-center shrink-0 text-terracotta-500">
               <i data-lucide="clock" class="w-5 h-5"></i>
             </div>
@@ -366,7 +339,7 @@
             </div>
           </div>
 
-          <div class="bg-gradient-to-br from-espresso-850 to-espresso-800 border border-crust-500/40 rounded-2xl p-4 sm:p-5 flex items-start gap-4 relative overflow-hidden">
+          <div class="bg-gradient-to-br from-espresso-900 to-espresso-850 border border-crust-500/50 rounded-2xl p-4 sm:p-5 flex items-start gap-4 relative overflow-hidden shadow-xl">
             <div class="w-11 h-11 rounded-xl bg-crust-500/20 border border-crust-500/40 flex items-center justify-center shrink-0 text-crust-400">
               <i data-lucide="sparkles" class="w-5 h-5"></i>
             </div>
@@ -388,7 +361,7 @@
   <main id="meny" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
     
     <!-- Sticky Category Navigation + Search Bar -->
-    <div class="sticky top-20 sm:top-24 z-30 bg-espresso-900/95 backdrop-blur-md py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 border-b border-espresso-800 mb-6">
+    <div class="sticky top-20 sm:top-24 z-30 bg-espresso-900/95 backdrop-blur-md py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 border-b border-espresso-800 mb-6 rounded-b-2xl shadow-lg">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
         
         <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
@@ -440,21 +413,50 @@
     <div id="category-banner" class="mb-6"></div>
     <div id="menu-container" class="space-y-10"></div>
 
-    <div class="mt-12 bg-terracotta-700/15 border border-terracotta-600/35 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 text-sm text-cream-100">
+    <div class="mt-12 bg-espresso-900/90 border border-terracotta-600/45 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 text-sm text-cream-100 shadow-lg">
       <i data-lucide="alert-circle" class="w-5 h-5 text-terracotta-500 shrink-0"></i>
       <p><strong>Är du allergisk?</strong> Glöm inte att fråga oss vad maten innehåller innan du beställer. Vi erbjuder även glutenfri botten, laktosfri ost och veganska alternativ.</p>
     </div>
+
+    <!-- HERITAGE & QUALITY FEATURE CARD (Moved below menu, directly above the 3 footer cards) -->
+    <section id="historia" class="mt-12">
+      <div class="bg-espresso-850/95 border border-crust-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl shadow-black/30 backdrop-blur-sm">
+        <div class="w-full overflow-hidden rounded-2xl border border-espresso-700 bg-espresso-900 shadow-lg mb-5">
+          <img
+            src="/filippo.jpg"
+            alt="Filippo Gagliano – Grundare av Etna Pizzeria i Uppsala 1982"
+            class="w-full max-h-[420px] sm:max-h-[480px] object-cover object-top block"
+          />
+        </div>
+
+        <div class="w-full text-left space-y-2.5 px-1 sm:px-2">
+          <h2 class="font-display text-xl sm:text-3xl font-bold text-cream-50 leading-snug">
+            En av Uppsalas äldsta pizzerior – med färska råvaror och högsta kvalitet
+          </h2>
+          <p class="text-cream-300 text-sm sm:text-base leading-relaxed">
+            Pizzeria Etna öppnade sina dörrar 1982, grundad av Filippo Gagliano – en italienare med rötter på Sicilien. Sedan dess har vi stolt serverat några av Uppsalas bästa pizzor, tillagade enligt traditionella italienska recept med färska råvaror och noggrant utvalda ingredienser av högsta kvalitet på Svartbäcksgatan 73.
+          </p>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-espresso-700/80 flex justify-center">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-crust-500/15 border border-crust-500/35 text-crust-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span>Uppsalas tradition sedan 1982</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
-  <footer id="kontakt" class="mt-16 border-t border-espresso-700/80 bg-espresso-900/65 backdrop-blur-xs pt-12 pb-24 md:pb-12">
+  <footer id="kontakt" class="mt-10 border-t border-espresso-700/80 bg-espresso-950/80 backdrop-blur-xs pt-10 pb-24 md:pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
       <!-- Card 1: Logo & Brand Bio -->
       <div class="bg-espresso-850/90 border border-espresso-700/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-lg shadow-black/20">
         <div>
           <div class="flex items-center gap-3 mb-3">
             <img src="/logo.jpg" alt="Etna Pizzeria logo" width="48" height="48" class="w-12 h-12 rounded-full object-cover shrink-0 shadow-md">
-            <span class="font-display text-xl font-bold text-cream-50">ETNA PIZZERIA</span>
+            <span class="font-display text-xl font-extrabold text-red-500">ETNA PIZZERIA</span>
           </div>
           <p class="text-sm text-cream-300 leading-relaxed">
             Etna Pizzeria – en av Uppsalas äldsta och mest välkända pizzerior sedan 1982.
@@ -468,10 +470,10 @@
           </a>
         </div>
         <div class="mt-5 pt-4 border-t border-espresso-800/80 flex items-center gap-3">
-          <a href="https://www.instagram.com/etnapizzeria_uppsala?gwpx=bGZjemZibTU3Njh3" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-espresso-900 hover:bg-terracotta-600 border border-espresso-700 flex items-center justify-center text-cream-50 transition">
+          <a href="https://www.instagram.com/etnapizzeria_uppsala?gwpx=bGZjemZibTU3Njh3" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-espresso-900 hover:bg-red-600 border border-espresso-700 flex items-center justify-center text-cream-50 transition">
             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
           </a>
-          <a href="https://www.facebook.com/share/19tqyBYj3B/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-espresso-900 hover:bg-terracotta-600 border border-espresso-700 flex items-center justify-center text-cream-50 transition">
+          <a href="https://www.facebook.com/share/19tqyBYj3B/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer me" aria-label="Etna Pizzeria på Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-espresso-900 hover:bg-red-600 border border-espresso-700 flex items-center justify-center text-cream-50 transition">
             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>
           </a>
         </div>
@@ -543,7 +545,7 @@
     <a href="https://www.google.com/maps/dir/?api=1&destination=Svartb%C3%A4cksgatan+73%2C+753+33+Uppsala" target="_blank" rel="noopener noreferrer" aria-label="Vägbeskrivning" title="Vägbeskrivning" class="mb-dir shrink-0 w-12 flex items-center justify-center bg-espresso-800 border border-crust-500/40 text-crust-400 rounded-xl">
       <i data-lucide="navigation" class="w-4 h-4"></i>
     </a>
-    <button onclick="toggleCart(true)" class="mb-cart flex-1 flex items-center justify-center gap-2 bg-terracotta-600 text-white py-3 rounded-xl font-bold text-sm shadow-lg">
+    <button onclick="toggleCart(true)" class="mb-cart flex-1 flex items-center justify-center gap-2 bg-red-600 text-white py-3 rounded-xl font-bold text-sm shadow-lg">
       <i data-lucide="shopping-bag" class="w-4 h-4"></i>
       <span>Varukorg (<span id="mobile-cart-count">0</span>)</span>
     </button>
@@ -969,10 +971,10 @@
         if (state.pizzaSubFilter === 'spicy') filtered = filtered.filter(p => p.tags.includes('spicy'));
 
         banner.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 bg-espresso-900/75 border border-espresso-800/80 rounded-2xl p-4">
             <div>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-cream-50">Pizzor</h2>
-              <p class="text-sm text-cream-400">Tomatsås & ost ingår i alla pizzor • Nr 1–25 ingår i Dagens Lunch (125:- vardagar kl. 11:00–14:30)</p>
+              <p class="text-sm text-cream-300">Tomatsås & ost ingår i alla pizzor • Nr 1–25 ingår i Dagens Lunch (125:- vardagar kl. 11:00–14:30)</p>
             </div>
             <span class="text-xs font-bold text-crust-400 bg-espresso-850 border border-espresso-700 px-3 py-1.5 rounded-lg self-start">Visar ${filtered.length} pizzor</span>
           </div>
@@ -982,9 +984,9 @@
 
       else if (state.activeCategory === 'special') {
         banner.innerHTML = `
-          <div>
+          <div class="bg-espresso-900/75 border border-espresso-800/80 rounded-2xl p-4">
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-cream-50">Specialpizzor</h2>
-            <p class="text-sm text-cream-400">Tomatsås & ost ingår i alla pizzor • Husets utvalda favoriter</p>
+            <p class="text-sm text-cream-300">Tomatsås & ost ingår i alla pizzor • Husets utvalda favoriter</p>
           </div>
         `;
         container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${MENU_DATA.special.map(p => renderStandardCard(p, 'pizza')).join('')}</div>`;
@@ -992,9 +994,9 @@
 
       else if (state.activeCategory === 'grill') {
         banner.innerHTML = `
-          <div>
+          <div class="bg-espresso-900/75 border border-espresso-800/80 rounded-2xl p-4">
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-cream-50">Grill & Kebab</h2>
-            <p class="text-sm text-cream-400">Nygjorda kebabrullar och kebabtallrikar${FEATURES.burgers ? ' och saftiga hamburgare' : ''}</p>
+            <p class="text-sm text-cream-300">Nygjorda kebabrullar och kebabtallrikar${FEATURES.burgers ? ' och saftiga hamburgare' : ''}</p>
           </div>
         `;
         container.innerHTML = `
@@ -1012,9 +1014,9 @@
 
       else if (state.activeCategory === 'sallader') {
         banner.innerHTML = `
-          <div>
+          <div class="bg-espresso-900/75 border border-espresso-800/80 rounded-2xl p-4">
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-cream-50">Sallader – 145:-</h2>
-            <p class="text-sm text-cream-400">Isbergssallad, tomat, gurka, nybakat bröd & valfri dressing ingår • Extra dressing 20:-</p>
+            <p class="text-sm text-cream-300">Isbergssallad, tomat, gurka, nybakat bröd & valfri dressing ingår • Extra dressing 20:-</p>
           </div>
         `;
         container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${MENU_DATA.sallader.map(s => renderStandardCard(s, 'salad')).join('')}</div>`;
@@ -1022,9 +1024,9 @@
 
       else if (state.activeCategory === 'tillbehor') {
         banner.innerHTML = `
-          <div>
+          <div class="bg-espresso-900/75 border border-espresso-800/80 rounded-2xl p-4">
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-cream-50">Extra Tillbehör & Dryck</h2>
-            <p class="text-sm text-cream-400">Såser, smårätter, kalla drycker och pizzatillval</p>
+            <p class="text-sm text-cream-300">Såser, smårätter, kalla drycker och pizzatillval</p>
           </div>
         `;
         const sauces = MENU_DATA.tillbehor.filter(i => i.group === 'Såser & Smårätter');
@@ -1072,7 +1074,7 @@
       const canCustomize = type === 'pizza' || type === 'salad';
 
       return `
-        <div class="bg-espresso-850 hover:bg-espresso-800/90 border border-espresso-700/80 hover:border-crust-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition group shadow-sm">
+        <div class="bg-espresso-850 hover:bg-espresso-800/90 border border-espresso-700/80 hover:border-crust-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition group shadow-md">
           <div>
             <div class="flex items-start justify-between gap-3 mb-2">
               <div class="flex items-center gap-2.5 flex-wrap">
@@ -1104,7 +1106,7 @@
     function renderVariantCard(item) {
       const isBurger = item.id.startsWith('b');
       return `
-        <div class="bg-espresso-850 hover:bg-espresso-800/90 border border-espresso-700/80 hover:border-crust-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition shadow-sm">
+        <div class="bg-espresso-850 hover:bg-espresso-800/90 border border-espresso-700/80 hover:border-crust-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition shadow-md">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2.5">
@@ -1660,7 +1662,7 @@
               type="text" 
               placeholder="Ditt namn *" 
               value="${escapeHtml(state.customerName)}"
-              oninput="state.customerName = this.value; saveCustomerDetails();"
+              oninput="state.customerName = this.value; saveCustomerDetails(); if (state.checkoutError) { state.checkoutError = ''; const errEl = document.getElementById('checkout-error-box'); if (errEl) errEl.remove(); }"
               class="w-full bg-espresso-900 border border-espresso-700 focus:border-crust-500 rounded-xl px-3.5 py-2.5 text-sm text-cream-50 placeholder-cream-400 outline-none"
             />
             <input 
@@ -1715,7 +1717,7 @@
           </div>` : ''}
 
         ${state.checkoutError ? `
-          <div class="bg-terracotta-600/20 border border-terracotta-500/50 text-cream-100 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed">
+          <div id="checkout-error-box" class="bg-terracotta-600/20 border border-terracotta-500/50 text-cream-100 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed">
             ${escapeHtml(state.checkoutError)}
           </div>` : ''}
 
@@ -1775,6 +1777,9 @@
           body: JSON.stringify({
             orderType: state.orderType,
             paymentMethod: state.paymentMethod,
+            name: state.customerName.trim(),
+            phone: state.customerPhone.trim(),
+            address: state.customerAddress.trim(),
             customerName: state.customerName.trim(),
             customerPhone: state.customerPhone.trim(),
             customerAddress: state.customerAddress.trim(),
