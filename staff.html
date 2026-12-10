@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Etna Köksorder • Intern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #1a0d05;
+      color: #fffdf7;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    @keyframes alarmFlash {
+      0%, 100% { border-color: #ef4444; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { border-color: #fbbf24; box-shadow: 0 0 24px 4px rgba(239, 68, 68, 0.45); }
+    }
+    .order-ringing {
+      animation: alarmFlash 1.2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6">
+
+  <!-- PIN LOCK SCREEN -->
+  <div id="lock-screen" class="max-w-sm mx-auto mt-14 bg-[#2c1609] border border-[#5a2d12] rounded-3xl p-6 shadow-2xl">
+    <div class="text-center mb-6">
+      <div class="inline-block px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-bold mb-2">
+        ENDAST PERSONAL
+      </div>
+      <h1 class="text-2xl font-extrabold text-amber-400">Etna Orderpanel</h1>
+      <p class="text-xs text-amber-100/70 mt-1">Ange PIN-kod för att låsa upp och aktivera ljudlarm</p>
+    </div>
+
+    <input
+      id="pin-input"
+      type="password"
+      inputmode="numeric"
+      maxlength="12"
+      placeholder="PIN-kod"
+      class="w-full bg-[#180b04] border border-[#6e3817] focus:border-amber-400 rounded-2xl px-4 py-3.5 text-center text-xl tracking-[0.35em] text-white outline-none mb-3"
+    />
+
+    <p id="pin-error" class="hidden text-xs text-red-400 text-center mb-3 font-semibold"></p>
+
+    <button
+      id="unlock-btn"
+      onclick="unlockPanel()"
+      class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition cursor-pointer"
+    >
+      Lås upp & aktivera ljud
+    </button>
+  </div>
+
+  <!-- STAFF ORDER DASHBOARD -->
+  <div id="dashboard" class="hidden max-w-5xl mx-auto">
+    <header class="flex flex-wrap items-center justify-between gap-3 bg-[#2c1609] border border-[#5a2d12] rounded-2xl p-4 mb-6">
+      <div>
+        <h1 class="text-xl font-extrabold text-amber-400">Inkommande Beställningar</h1>
+        <p id="sync-status" class="text-xs text-emerald-400">Ansluten • Uppdateras var 3:e sekund</p>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <button
+          id="sound-toggle-btn"
+          onclick="toggleSoundEnabled()"
+          class="px-3.5 py-2 rounded-xl bg-amber-500 text-[#1a0d05] font-extrabold text-xs cursor-pointer"
+        >
+          🔊 Larm: PÅ (max 2 min)
+        </button>
+        <button
+          onclick="testBeep()"
+          class="px-3.5 py-2 rounded-xl bg-[#3d1f0d] hover:bg-[#4e2812] border border-[#6e3817] text-amber-200 font-bold text-xs cursor-pointer"
+        >
+          Testa pip
+        </button>
+        <button
+          onclick="lockPanel()"
+          class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 font-bold text-xs cursor-pointer"
+        >
+          Lås
+        </button>
+      </div>
+    </header>
+
+    <div id="orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </div>
+
+  <script>
+    // اگر از PIN سمت سرور استفاده می‌کنید، مقدار را روی '' بگذارید و /api/staff-auth را پیاده کنید.
+    const CLIENT_FALLBACK_PIN = '1982';
+    const AUTH_TOKEN_KEY = 'etnaStaffAuthToken';
+    const ALARM_MAX_MS = 2 * 60 * 1000; // حداکثر ۲ دقیقه بوق تکرارشونده برای هر سفارش تاییدنشده
+    const BEEP_INTERVAL_MS = 2500;    // فاصله بین هر نوبت بوق
+
+    const API = {
+      auth: '/.netlify/functions/staff-auth',
+      list: '/.netlify/functions/staff-orders',
+      decide: '/.netlify/functions/order-decision'
+    };
+
+    let state = {
+      token: '',
+      orders: [],
+      soundEnabled: true,
+      pendingSince: {} // orderId -> timestamp اولین مشاهده سفارش pending
+    };
+
+    let audioCtx = null;
+    let pollTimer = null;
+    let alarmTimer = null;
+
+    function ensureAudioUnlocked() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+
+    // الگوی بوق چندمرحله‌ای شبیه پرینتر حرارتی سفارش
+    function playFoodoraStyleBeep() {
+      if (!state.soundEnabled) return;
+      ensureAudioUnlocked();
+      if (!audioCtx || audioCtx.state !== 'running') return;
+
+      const now = audioCtx.currentTime;
+      const tones = [0, 0.16, 0.32];
+      tones.forEach((offset) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1046.5, now + offset); // C6 واضح و شنیدنی
+        gain.gain.setValueAtTime(0.001, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.12);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.13);
+      });
+    }
+
+    function testBeep() {
+      state.soundEnabled = true;
+      updateSoundBtn();
+      ensureAudioUnlocked();
+      playFoodoraStyleBeep();
+    }
+
+    function toggleSoundEnabled() {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) ensureAudioUnlocked();
+      updateSoundBtn();
+      evaluateAlarmLoop();
+    }
+
+    function updateSoundBtn() {
+      const btn = document.getElementById('sound-toggle-btn');
+      if (!btn) return;
+      if (state.soundEnabled) {
+        btn.textContent = '🔊 Larm: PÅ (max 2 min)';
+        btn.className = 'px-3.5 py-2 rounded-xl bg-amber-500 text-[#1a0d05] font-extrabold text-xs cursor-pointer';
+      } else {
+        btn.textContent = '🔇 Larm: AV';
+        btn.className = 'px-3.5 py-2 rounded-xl bg-[#3d1f0d] border border-[#6e3817] text-amber-200/70 font-bold text-xs cursor-pointer';
+      }
+    }
+
+    function syncPendingTimers() {
+      const now = Date.now();
+      const activePendingIds = new Set();
+
+      state.orders.forEach((o) => {
+        if (o.status === 'pending') {
+          activePendingIds.add(o.orderId);
+          if (!state.pendingSince[o.orderId]) {
+            state.pendingSince[o.orderId] = now;
+          }
+        }
+      });
+
+      Object.keys(state.pendingSince).forEach((id) => {
+        if (!activePendingIds.has(id)) {
+          delete state.pendingSince[id];
+        }
+      });
+    }
+
+    function hasActiveAlarmOrder() {
+      const now = Date.now();
+      return state.orders.some((o) => {
+        if (o.status !== 'pending') return false;
+        const start = state.pendingSince[o.orderId] || now;
+        return (now - start) <= ALARM_MAX_MS;
+      });
+    }
+
+    function evaluateAlarmLoop() {
+      syncPendingTimers();
+      if (state.soundEnabled && hasActiveAlarmOrder()) {
+        if (!alarmTimer) {
+          playFoodoraStyleBeep();
+          alarmTimer = setInterval(() => {
+            if (!state.soundEnabled || !hasActiveAlarmOrder()) {
+              stopAlarmLoop();
+              return;
+            }
+            playFoodoraStyleBeep();
+          }, BEEP_INTERVAL_MS);
+        }
+      } else {
+        stopAlarmLoop();
+      }
+    }
+
+    function stopAlarmLoop() {
+      if (alarmTimer) {
+        clearInterval(alarmTimer);
+        alarmTimer = null;
+      }
+    }
+
+    async function unlockPanel() {
+      const pinInput = document.getElementById('pin-input');
+      const errEl = document.getElementById('pin-error');
+      const pin = (pinInput.value || '').trim();
+      errEl.classList.add('hidden');
+
+      if (!pin) {
+        errEl.textContent = 'Skriv in PIN-koden.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      ensureAudioUnlocked();
+      let verifiedToken = '';
+
+      try {
+        const res = await fetch(API.auth, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.token) verifiedToken = data.token;
+        }
+      } catch (e) {}
+
+      if (!verifiedToken && CLIENT_FALLBACK_PIN && pin === CLIENT_FALLBACK_PIN) {
+        verifiedToken = 'local-pin-ok';
+      }
+
+      if (!verifiedToken) {
+        errEl.textContent = 'Fel PIN-kod.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.token = verifiedToken;
+      try { sessionStorage.setItem(AUTH_TOKEN_KEY, verifiedToken); } catch (e) {}
+      showDashboard();
+    }
+
+    function lockPanel() {
+      state.token = '';
+      stopAlarmLoop();
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      try { sessionStorage.removeItem(AUTH_TOKEN_KEY); } catch (e) {}
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('lock-screen').classList.remove('hidden');
+      document.getElementById('pin-input').value = '';
+    }
+
+    function showDashboard() {
+      document.getElementById('lock-screen').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      updateSoundBtn();
+      fetchOrders();
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(fetchOrders, 3000);
+    }
+
+    async function fetchOrders() {
+      const syncEl = document.getElementById('sync-status');
+      try {
+        const res = await fetch(API.list, {
+          headers: { Authorization: `Bearer ${state.token}` },
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        state.orders = Array.isArray(data.orders) ? data.orders : [];
+        if (syncEl) syncEl.textContent = 'Ansluten • Senast uppdaterad ' + new Date().toLocaleTimeString('sv-SE');
+      } catch (e) {
+        if (syncEl) syncEl.textContent = 'Väntar på serveranslutning…';
+      }
+
+      renderOrders();
+      evaluateAlarmLoop();
+    }
+
+    async function decideOrder(orderId, action, etaMinutes = null) {
+      try {
+        await fetch(API.decide, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${state.token}`
+          },
+          body: JSON.stringify({ orderId, action, etaMinutes })
+        });
+      } catch (e) {}
+
+      state.orders = state.orders.map((o) =>
+        o.orderId === orderId
+          ? { ...o, status: action === 'accept' ? 'accepted' : 'rejected', etaMinutes }
+          : o
+      );
+      renderOrders();
+      evaluateAlarmLoop();
+    }
+
+    function renderOrders() {
+      const listEl = document.getElementById('orders-list');
+      if (!state.orders.length) {
+        listEl.innerHTML = `
+          <div class="col-span-full text-center py-14 bg-[#2c1609] border border-[#5a2d12] rounded-3xl text-amber-200/70">
+            Inga beställningar ännu.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.orders.map((o) => {
+        const isPending = o.status === 'pending';
+        const statusBadge = isPending
+          ? '<span class="px-2.5 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold">NY • VÄNTAR</span>'
+          : o.status === 'accepted'
+            ? `<span class="px-2.5 py-1 rounded-full bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold">GODKÄND (${o.etaMinutes || 20} min)</span>`
+            : '<span class="px-2.5 py-1 rounded-full bg-zinc-700 text-zinc-300 text-xs font-bold">AVVISAD</span>';
+
+        return `
+          <div class="bg-[#2c1609] border-2 ${isPending ? 'order-ringing border-red-500' : 'border-[#5a2d12]'} rounded-2xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs text-amber-300/80 font-bold">${escapeHtml(o.orderNumber || o.orderId)}</div>
+                <div class="text-lg font-extrabold text-white">${escapeHtml(o.customerName || 'Kund')} • ${escapeHtml(o.customerPhone || '')}</div>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <div class="border-t border-[#4b250e] pt-2.5 space-y-1 text-sm">
+              ${(o.items || []).map(it => `
+                <div class="flex justify-between text-amber-50">
+                  <span><strong>${it.qty}x</strong> ${escapeHtml(it.name)}</span>
+                  <span class="text-amber-300 font-bold">${it.unitPrice * it.qty}:-</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-[#4b250e] text-sm font-extrabold text-amber-400">
+              <span>Totalt</span>
+              <span>${o.total || 0}:-</span>
+            </div>
+
+            ${isPending ? `
+              <div class="grid grid-cols-4 gap-2 pt-2">
+                <button onclick="decideOrder('${escapeHtml(o.orderId)}', 'accept', 15)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">15 min</button>
+                <button onclick="decideOrder('${escapeHtml(o.orderId)}', 'accept', 20)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">20 min</button>
+                <button onclick="decideOrder('${escapeHtml(o.orderId)}', 'accept', 30)" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">30 min</button>
+                <button onclick="decideOrder('${escapeHtml(o.orderId)}', 'reject', null)" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs cursor-pointer">Avvisa</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pin-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') unlockPanel();
+      });
+      try {
+        const savedToken = sessionStorage.getItem(AUTH_TOKEN_KEY);
+        if (savedToken) {
+          state.token = savedToken;
+          showDashboard();
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
